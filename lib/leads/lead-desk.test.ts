@@ -157,3 +157,14 @@ describe('forwardToLeadDesk', () => {
     quiet.mockRestore();
   });
 });
+
+describe('leadDeskConfigured', () => {
+  it('needs both a usable address and the secret', async () => {
+    const {leadDeskConfigured} = await import('./lead-desk');
+    expect(leadDeskConfigured(env)).toBe(true);
+    expect(leadDeskConfigured({})).toBe(false);
+    expect(leadDeskConfigured({...env, LEAD_DESK_INTAKE_SECRET: undefined})).toBe(false);
+    expect(leadDeskConfigured({...env, LEAD_DESK_URL: 'http://desk.example.com'})).toBe(false);
+    expect(leadDeskConfigured({...env, LEAD_DESK_URL: 'http://localhost:3000', NODE_ENV: 'development'})).toBe(true);
+  });
+});

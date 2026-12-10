@@ -1,6 +1,7 @@
 'use client';
 
 import {useState} from 'react';
+import {Turnstile} from '@/components/site/turnstile';
 import {submitLead} from '@/lib/leads/adapter';
 import {CURRENT_CONSENT_VERSION} from '@/lib/leads/consent';
 import type {Locale} from '@/lib/i18n/routing';
@@ -41,6 +42,8 @@ export function ContactForm({
   onDark?: boolean;
 }) {
   const [stage, setStage] = useState<Stage>('idle');
+  // Bumped after a failed submit: a bot-check token only works once.
+  const [attempt, setAttempt] = useState(0);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -60,7 +63,8 @@ export function ContactForm({
       honeypot: String(fd.get('website') ?? ''),
       turnstileToken: String(fd.get('cf-turnstile-response') ?? ''),
       locale
-    });
+    }).catch(() => ({ok: false as const}));
+    if (!result.ok) setAttempt((n) => n + 1);
     setStage(result.ok ? 'success' : 'error');
   }
 
@@ -146,11 +150,11 @@ export function ContactForm({
       </label>
 
       {turnstileSiteKey ? (
-        <div
-          className="cf-turnstile"
-          data-sitekey={turnstileSiteKey}
-          data-action="contact"
-          data-theme={onDark ? 'dark' : 'light'}
+        <Turnstile
+          siteKey={turnstileSiteKey}
+          action="contact"
+          theme={onDark ? 'dark' : 'light'}
+          resetKey={attempt}
         />
       ) : null}
 

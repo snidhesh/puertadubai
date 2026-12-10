@@ -6,9 +6,13 @@ import type {LeadInput} from './schemas';
  * where it is filed as a new lead with the visitor's message as its first
  * note.
  *
- * Runs after the enquiry is already saved here, and after the visitor has
- * their answer (`after()` in the adapter), so nothing about the Lead Desk —
- * slow, down, misconfigured — can lose an enquiry or hold up the form.
+ * Two ways it is used (see the adapter):
+ *  - This site has no database of its own (the normal setup): the Lead Desk
+ *    is where enquiries are kept, so the form waits for the delivery and
+ *    tells the visitor if it failed.
+ *  - This site has its own database (DATABASE_URL): the enquiry is saved
+ *    here first and copied across after the visitor has their answer, so the
+ *    Lead Desk can neither lose an enquiry nor hold up the form.
  *
  * Configure both to switch it on (server-only, never NEXT_PUBLIC_):
  *   LEAD_DESK_URL            e.g. https://<the lead desk host>
@@ -93,6 +97,13 @@ export function leadDeskEndpoint(
   if (url.protocol !== 'https:' && !(url.protocol === 'http:' && local && !production)) return null;
   if (url.username || url.password) return null;
   return `${url.origin}/api/intake/website`;
+}
+
+/** True when both settings are present and usable. */
+export function leadDeskConfigured(env: Record<string, string | undefined> = process.env): boolean {
+  return Boolean(
+    leadDeskEndpoint(env.LEAD_DESK_URL, env.NODE_ENV === 'production') && env.LEAD_DESK_INTAKE_SECRET
+  );
 }
 
 type ForwardResult = 'sent' | 'skipped' | 'failed';
