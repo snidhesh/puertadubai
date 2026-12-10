@@ -1,12 +1,14 @@
 'use server';
 
 import {headers} from 'next/headers';
+import {after} from 'next/server';
 import {CURRENT_CONSENT_VERSION} from './consent';
 import {pickClientIp} from './hash';
 import {verifyTurnstile} from './turnstile';
 import {recordSubmissionAttempt, ThrottleReject} from './throttle';
 import {categoriseLead, type LeadCategory} from './score';
 import {insertLead} from './db';
+import {forwardToLeadDesk} from './lead-desk';
 import {sendApplicantConfirmation, sendOpsNotification} from './resend';
 import {leadInputSchema, type LeadInput} from './schemas';
 
@@ -92,6 +94,11 @@ export async function submitLead(rawInput: unknown): Promise<SubmitLeadResult> {
     console.error('[lead] postgres insert failed', err);
     return {ok: false, code: 'storage'};
   }
+
+  // File it in the Lead Desk too. Scheduled to run once the visitor has
+  // their answer, so it can neither slow the form down nor fail it; the
+  // enquiry is already saved above either way.
+  after(() => forwardToLeadDesk({id, input, category}));
 
   // Email is best-effort — the lead is persisted regardless.
   try {

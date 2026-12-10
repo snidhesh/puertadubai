@@ -21,6 +21,21 @@ const baseFields = z.object({
   locale: z.enum(['en', 'fr', 'es', 'pt', 'ar'])
 });
 
+/**
+ * A phone number someone could actually be called on: digits, spaces and
+ * + ( ) - . only, with 7 to 15 digits (the international maximum).
+ */
+const requiredPhone = z
+  .string()
+  .trim()
+  .min(1)
+  .max(40)
+  .regex(/^[0-9+()\-.\s]+$/)
+  .refine((v) => {
+    const digits = v.replace(/\D/g, '').length;
+    return digits >= 7 && digits <= 15;
+  });
+
 export const privateCircleSchema = baseFields.extend({
   source: z.literal('private-circle'),
   country: z.string().min(1).max(120),
@@ -41,7 +56,8 @@ export const contactSchema = baseFields.extend({
   source: z.literal('contact'),
   name: z.string().min(1).max(120),
   email: z.string().email().max(254),
-  phone: z.string().max(40).optional(),
+  // Required on the contact form: every enquiry becomes a lead to call back.
+  phone: requiredPhone,
   message: z.string().min(1).max(4000)
 });
 

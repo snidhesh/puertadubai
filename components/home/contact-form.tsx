@@ -52,7 +52,7 @@ export function ContactForm({
       source: 'contact',
       name: String(fd.get('name') ?? ''),
       email: String(fd.get('email') ?? ''),
-      phone: String(fd.get('phone') ?? '') || undefined,
+      phone: String(fd.get('phone') ?? ''),
       message: String(fd.get('message') ?? ''),
       consent: fd.get('consent') === 'on',
       consentVersion: CURRENT_CONSENT_VERSION,
@@ -112,7 +112,18 @@ export function ContactForm({
       </Field>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={labels.phone} onDark={onDark}>
-          <input type="tel" name="phone" autoComplete="tel" placeholder={labels.phone} className={inputCls} />
+          <input
+            type="tel"
+            name="phone"
+            required
+            inputMode="tel"
+            // Digits, spaces and + ( ) - . only; the server checks it again.
+            pattern="[0-9+\(\)\-.\s]{7,40}"
+            maxLength={40}
+            autoComplete="tel"
+            placeholder={labels.phone}
+            className={inputCls}
+          />
         </Field>
         <Field label={labels.email} onDark={onDark}>
           <input
