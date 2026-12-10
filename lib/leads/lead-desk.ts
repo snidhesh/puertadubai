@@ -19,6 +19,9 @@ import type {LeadInput} from './schemas';
  *   LEAD_DESK_INTAKE_SECRET  the same value as INTAKE_SECRET on the Lead Desk
  * With either missing, nothing is sent.
  *
+ * LEAD_DESK_URL also feeds the footer's sign-in button (`leadDeskSignInUrl`),
+ * so the address is public. The secret never leaves the server.
+ *
  * The request carries the enquiry's id, so the Lead Desk ignores a repeat
  * and one retry is safe. Nothing personal is ever logged from here.
  */
@@ -80,11 +83,8 @@ export function buildLeadDeskEnquiry(opts: {
   };
 }
 
-/** The intake address, or null when the setting is missing or not safe to use. */
-export function leadDeskEndpoint(
-  baseUrl: string | undefined,
-  production: boolean
-): string | null {
+/** The Lead Desk's origin, or null when the setting is missing or not safe to use. */
+function leadDeskOrigin(baseUrl: string | undefined, production: boolean): string | null {
   if (!baseUrl) return null;
   let url: URL;
   try {
@@ -96,7 +96,27 @@ export function leadDeskEndpoint(
   // The secret and the visitor's details only ever travel over TLS.
   if (url.protocol !== 'https:' && !(url.protocol === 'http:' && local && !production)) return null;
   if (url.username || url.password) return null;
-  return `${url.origin}/api/intake/website`;
+  return url.origin;
+}
+
+/** The intake address, or null when the setting is missing or not safe to use. */
+export function leadDeskEndpoint(
+  baseUrl: string | undefined,
+  production: boolean
+): string | null {
+  const origin = leadDeskOrigin(baseUrl, production);
+  return origin ? `${origin}/api/intake/website` : null;
+}
+
+/**
+ * Where the footer's "Lead Desk" button goes: the Lead Desk's front door,
+ * which asks for the PIN. Null (no button) when LEAD_DESK_URL is not set.
+ */
+export function leadDeskSignInUrl(
+  env: Record<string, string | undefined> = process.env
+): string | null {
+  const origin = leadDeskOrigin(env.LEAD_DESK_URL, env.NODE_ENV === 'production');
+  return origin ? `${origin}/` : null;
 }
 
 /** True when both settings are present and usable. */

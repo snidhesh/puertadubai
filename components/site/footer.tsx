@@ -3,6 +3,7 @@ import {getTranslations} from 'next-intl/server';
 import {Link} from '@/lib/i18n/navigation';
 import {Container} from '@/components/ui/container';
 import {LINKS} from '@/lib/home/content';
+import {leadDeskSignInUrl} from '@/lib/leads/lead-desk';
 import {VISIBLE_NAV_ITEMS} from '@/lib/site/nav-items';
 import logoLockup from '../../public/brand/logo-lockup.png';
 
@@ -13,6 +14,8 @@ export async function SiteFooter() {
   const t = await getTranslations('Footer');
   const tNav = await getTranslations('Nav');
   const year = new Date().getFullYear();
+  // The private Lead Desk; the button only appears where its address is set.
+  const leadDeskUrl = leadDeskSignInUrl();
 
   const elsewhere = [
     {label: t('linkedin'), href: LINKS.linkedin},
@@ -90,6 +93,31 @@ export async function SiteFooter() {
         <p>
           © {tNav('wordmark')} {year}. {t('rights')}
         </p>
+        {leadDeskUrl ? (
+          <a
+            href={leadDeskUrl}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            aria-label={t('leadDeskLabel')}
+            data-ui-label
+            className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--divider)] px-4 py-2 text-[11px] md:mt-0 md:min-h-0 uppercase tracking-[0.12em] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-3.5 w-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+            </svg>
+            {t('leadDesk')}
+          </a>
+        ) : null}
       </Container>
     </footer>
   );

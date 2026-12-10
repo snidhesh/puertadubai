@@ -168,3 +168,20 @@ describe('leadDeskConfigured', () => {
     expect(leadDeskConfigured({...env, LEAD_DESK_URL: 'http://localhost:3000', NODE_ENV: 'development'})).toBe(true);
   });
 });
+
+describe('leadDeskSignInUrl', () => {
+  it("is the Lead Desk's front door, whatever path the setting carries", async () => {
+    const {leadDeskSignInUrl} = await import('./lead-desk');
+    expect(leadDeskSignInUrl({LEAD_DESK_URL: 'https://desk.example.com/some/path', NODE_ENV: 'production'})).toBe(
+      'https://desk.example.com/'
+    );
+  });
+
+  it('gives no address when the setting is missing or unsafe', async () => {
+    const {leadDeskSignInUrl} = await import('./lead-desk');
+    expect(leadDeskSignInUrl({})).toBeNull();
+    expect(leadDeskSignInUrl({LEAD_DESK_URL: 'http://desk.example.com', NODE_ENV: 'production'})).toBeNull();
+    expect(leadDeskSignInUrl({LEAD_DESK_URL: 'javascript:alert(1)', NODE_ENV: 'production'})).toBeNull();
+    expect(leadDeskSignInUrl({LEAD_DESK_URL: 'https://user:pw@desk.example.com', NODE_ENV: 'production'})).toBeNull();
+  });
+});
