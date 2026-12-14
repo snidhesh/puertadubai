@@ -5,6 +5,7 @@ import {cn} from '@/lib/utils';
 import {Link} from '@/lib/i18n/navigation';
 import {Container, Section} from '@/components/ui/container';
 import {ContactForm} from '@/components/home/contact-form';
+import {ExpressionOfInterest} from '@/components/home/expression-of-interest';
 import {ExpandableVideoList} from '@/components/home/expandable-video-list';
 import {StickySocials} from '@/components/home/sticky-socials';
 import {PressPanels} from '@/components/home/press-panels';
@@ -172,7 +173,8 @@ export default async function HomePage({params}: Props) {
         >
           {t('subhead')}
         </p>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+        {/* Wraps below lg, where three buttons do not fit on one line. */}
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
           <a
             href="#contact"
             className="inline-flex h-[50px] items-center justify-center bg-white px-10 text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--text-title)] transition-colors hover:bg-[var(--bg-alt)]"
@@ -180,6 +182,12 @@ export default async function HomePage({params}: Props) {
           >
             {t('primaryCta')}
           </a>
+          {/* Expression of interest: pick a project, then the details form. */}
+          <ExpressionOfInterest
+            locale={locale}
+            triggerClassName="inline-flex h-[50px] items-center justify-center border border-white bg-transparent px-10 text-[11px] font-medium uppercase tracking-[0.22em] !text-white transition-colors hover:bg-white hover:!text-[var(--text-title)]"
+            triggerStyle={{color: '#ffffff'}}
+          />
           <a
             href={CAREER_ENABLED ? '#experience' : '#about'}
             className="inline-flex h-[50px] items-center justify-center border border-white bg-transparent px-10 text-[11px] font-medium uppercase tracking-[0.22em] !text-white transition-colors hover:bg-white hover:!text-[var(--text-title)]"

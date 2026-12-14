@@ -517,6 +517,38 @@
     "successBody": "Dayan will be in touch within 48 hours.",
     "error": "Something went wrong. Please try again or use the WhatsApp link."
   },
+  "Eoi": {
+    "trigger": "Express interest",
+    "title": "Expression of interest",
+    "close": "Close",
+    "chooseTitle": "Choose a project",
+    "chooseIntro": "Select the project you would like to register your interest in.",
+    "back": "All projects",
+    "formIntro": "Share a few details and Dayan will be in touch about {project}.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "uaeResident": "UAE resident",
+    "yes": "Yes",
+    "no": "No",
+    "nationality": "Nationality",
+    "budget": "Budget",
+    "budgetPlaceholder": "Select a budget",
+    "budgetRequired": "Please select a budget.",
+    "budgets": {
+      "under-2m": "Under AED 2M",
+      "2m-5m": "AED 2M – 5M",
+      "5m-10m": "AED 5M – 10M",
+      "10m-20m": "AED 10M – 20M",
+      "20m-plus": "Above AED 20M"
+    },
+    "consent": "I agree to Dayan Candamil contacting me about this expression of interest and have read the Privacy Policy.",
+    "submit": "Register interest",
+    "successTitle": "Interest registered.",
+    "successBody": "Thank you. Dayan will be in touch about {project} within 48 hours.",
+    "error": "Something went wrong. Please try again or use the WhatsApp link.",
+    "done": "Close"
+  },
   "ExpertiseDetail": {
     "back": "All expertise",
     "coversHeading": "What this covers",
@@ -589,7 +621,7 @@
     "metaTitle": "Privacy policy",
     "metaDescription": "How Dayan Candamil handles personal data.",
     "heading": "Privacy policy",
-    "body": "Details submitted through the contact form (name, email, phone, message) are used solely to reply to your enquiry and are retained for no longer than 24 months from last contact. To request access to or deletion of your data, write to dayan@dayancandamil.com.",
+    "body": "Details submitted through the contact form (name, email, phone, message) or the expression-of-interest form (name, email, phone, UAE residency, nationality, budget and the project chosen) are used solely to reply to your enquiry and are retained for no longer than 24 months from last contact. To request access to or deletion of your data, write to dayan@dayancandamil.com.",
     "required": "Full policy pending counsel review: data collected, lawful basis, storage region, retention, data-subject rights, request contact and cookie inventory."
   },
   "NotFound": {

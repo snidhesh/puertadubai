@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {contactSchema, leadInputSchema} from './schemas';
+import {contactSchema, expressionOfInterestSchema, leadInputSchema} from './schemas';
 
 const contact = {
   source: 'contact',
@@ -39,5 +39,47 @@ describe('contact form: phone is required', () => {
   ])('refuses %s', (_name, phone) => {
     expect(contactSchema.safeParse({...contact, phone}).success).toBe(false);
     expect(leadInputSchema.safeParse({...contact, phone}).success).toBe(false);
+  });
+});
+
+describe('expression of interest', () => {
+  const eoi = {
+    source: 'expression-of-interest',
+    project: 'delano-residences',
+    name: '  Jordan Blake ',
+    email: 'jordan@example.com',
+    phone: '+971 50 555 0173',
+    uaeResident: 'yes',
+    nationality: ' Brazilian ',
+    budgetBand: '2m-5m',
+    consent: true,
+    consentVersion: 'v1',
+    marketingOptIn: false,
+    honeypot: '',
+    turnstileToken: '',
+    locale: 'en'
+  };
+
+  it('accepts a complete submission and trims the free text', () => {
+    const parsed = leadInputSchema.parse(eoi);
+    expect(parsed.source).toBe('expression-of-interest');
+    expect(parsed.name).toBe('Jordan Blake');
+    expect(expressionOfInterestSchema.parse(eoi).nationality).toBe('Brazilian');
+  });
+
+  it.each([
+    ['an unknown project', {project: 'burj-khalifa'}],
+    ['no project', {project: undefined}],
+    ['an unknown budget', {budgetBand: '1b-plus'}],
+    ['no budget', {budgetBand: ''}],
+    ['a residency answer that is not yes or no', {uaeResident: 'maybe'}],
+    ['no residency answer', {uaeResident: ''}],
+    ['no nationality', {nationality: '   '}],
+    ['no phone', {phone: ''}],
+    ['a bad email', {email: 'not-an-email'}],
+    ['no consent', {consent: false}],
+    ['a filled honeypot', {honeypot: 'https://spam.example'}]
+  ])('refuses %s', (_name, change) => {
+    expect(leadInputSchema.safeParse({...eoi, ...change}).success).toBe(false);
   });
 });

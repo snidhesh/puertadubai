@@ -1,7 +1,7 @@
 import {sql} from '@/lib/db/client';
 import {escapeFormula} from './escape';
 import type {LeadCategory} from './score';
-import type {LeadInput} from './schemas';
+import type {ExpressionOfInterestInput, LeadInput} from './schemas';
 
 /**
  * Insert a lead into Postgres. Every string field passes through
@@ -20,6 +20,9 @@ type LeadRow = {
 };
 
 export async function insertLead(row: LeadRow): Promise<{id: string}> {
+  if (row.payload.source === 'expression-of-interest') {
+    return insertExpressionOfInterest(row, row.payload);
+  }
   const p = row.payload as Record<string, unknown>;
 
   const [inserted] = await sql<{id: string}[]>`
@@ -46,6 +49,38 @@ export async function insertLead(row: LeadRow): Promise<{id: string}> {
       ${p.investmentObjective ? escapeFormula(String(p.investmentObjective)) : null},
       ${p.residencyGoal ? escapeFormula(String(p.residencyGoal)) : null},
       ${Array.isArray(p.servicesNeeded) ? (p.servicesNeeded as string[]).map(escapeFormula) : null}
+    )
+    RETURNING id
+  `;
+  return {id: inserted.id};
+}
+
+/**
+ * The expression of interest has columns of its own (project, residency,
+ * nationality: migration 0002), so it gets its own statement and the other
+ * forms' insert stays exactly as it was.
+ */
+async function insertExpressionOfInterest(
+  row: LeadRow,
+  p: ExpressionOfInterestInput
+): Promise<{id: string}> {
+  const [inserted] = await sql<{id: string}[]>`
+    INSERT INTO leads (
+      source, locale, lead_category, consent_version, marketing_opt_in,
+      name, email, phone, budget_band, project, uae_resident, nationality
+    ) VALUES (
+      ${row.source},
+      ${row.locale},
+      ${row.category},
+      ${row.consentVersion},
+      ${row.marketingOptIn},
+      ${escapeFormula(p.name)},
+      ${escapeFormula(p.email)},
+      ${escapeFormula(p.phone)},
+      ${p.budgetBand},
+      ${p.project},
+      ${p.uaeResident === 'yes'},
+      ${escapeFormula(p.nationality)}
     )
     RETURNING id
   `;

@@ -18,7 +18,8 @@ export type TurnstileSource =
   | 'golden-visa-inquiry'
   | 'internal-login'
   | 'contact'
-  | 'investment-readiness';
+  | 'investment-readiness'
+  | 'expression-of-interest';
 
 export type TurnstileResult =
   | {ok: true}

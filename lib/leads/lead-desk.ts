@@ -1,3 +1,4 @@
+import {EOI_BUDGET_LABELS, EOI_PROJECT_NAMES} from './eoi';
 import type {LeadCategory} from './score';
 import type {LeadInput} from './schemas';
 
@@ -40,7 +41,8 @@ const FORM_LABEL: Record<LeadInput['source'], string> = {
   contact: 'Contact form',
   'private-circle': 'Private Circle',
   'golden-visa-inquiry': 'Golden Visa enquiry',
-  'investment-readiness': 'Investment readiness'
+  'investment-readiness': 'Investment readiness',
+  'expression-of-interest': 'Expression of interest'
 };
 
 const TIMEOUT_MS = 8000;
@@ -59,9 +61,17 @@ export function buildLeadDeskEnquiry(opts: {
   const add = (label: string, value: string | undefined) => {
     if (value) details.push({label, value: value.slice(0, 200)});
   };
+  if (input.source === 'expression-of-interest') {
+    // Labels the Lead Desk can show as they are, in English whatever the
+    // visitor's language, not the form's internal ids.
+    add('Project', EOI_PROJECT_NAMES[input.project]);
+    add('UAE resident', input.uaeResident === 'yes' ? 'Yes' : 'No');
+    add('Nationality', input.nationality);
+    add('Budget', EOI_BUDGET_LABELS[input.budgetBand]);
+  }
   add('Country', text('country'));
   add('Interest', text('interest'));
-  add('Budget', text('budgetBand'));
+  if (input.source !== 'expression-of-interest') add('Budget', text('budgetBand'));
   add('Target emirate', text('targetEmirate'));
   add('Timeline', text('timeline'));
   add('Objective', text('investmentObjective'));

@@ -517,6 +517,38 @@
     "successBody": "Dayan entrará em contato em até 48 horas.",
     "error": "Algo deu errado. Tente novamente ou use o link do WhatsApp."
   },
+  "Eoi": {
+    "trigger": "Manifestar interesse",
+    "title": "Manifestação de interesse",
+    "close": "Fechar",
+    "chooseTitle": "Escolha um projeto",
+    "chooseIntro": "Selecione o projeto no qual deseja registrar seu interesse.",
+    "back": "Todos os projetos",
+    "formIntro": "Compartilhe alguns dados e Dayan entrará em contato sobre {project}.",
+    "name": "Nome",
+    "email": "E-mail",
+    "phone": "Telefone",
+    "uaeResident": "Residente nos EAU",
+    "yes": "Sim",
+    "no": "Não",
+    "nationality": "Nacionalidade",
+    "budget": "Orçamento",
+    "budgetPlaceholder": "Selecione um orçamento",
+    "budgetRequired": "Por favor, selecione um orçamento.",
+    "budgets": {
+      "under-2m": "Até AED 2M",
+      "2m-5m": "AED 2M – 5M",
+      "5m-10m": "AED 5M – 10M",
+      "10m-20m": "AED 10M – 20M",
+      "20m-plus": "Acima de AED 20M"
+    },
+    "consent": "Autorizo Dayan Candamil a entrar em contato comigo sobre esta manifestação de interesse e li a Política de privacidade.",
+    "submit": "Registrar interesse",
+    "successTitle": "Interesse registrado.",
+    "successBody": "Obrigado. Dayan entrará em contato sobre {project} em até 48 horas.",
+    "error": "Algo deu errado. Tente novamente ou use o link do WhatsApp.",
+    "done": "Fechar"
+  },
   "ExpertiseDetail": {
     "back": "Todas as áreas de atuação",
     "coversHeading": "O que abrange",
@@ -589,7 +621,7 @@
     "metaTitle": "Política de privacidade",
     "metaDescription": "Como Dayan Candamil trata dados pessoais.",
     "heading": "Política de privacidade",
-    "body": "Os dados enviados pelo formulário de contato (nome, e-mail, telefone, mensagem) são usados exclusivamente para responder à sua solicitação e mantidos por no máximo 24 meses a partir do último contato. Para solicitar acesso ou exclusão dos seus dados, escreva para dayan@dayancandamil.com.",
+    "body": "Os dados enviados pelo formulário de contato (nome, e-mail, telefone, mensagem) ou pelo formulário de manifestação de interesse (nome, e-mail, telefone, residência nos EAU, nacionalidade, orçamento e o projeto escolhido) são usados exclusivamente para responder à sua solicitação e mantidos por no máximo 24 meses a partir do último contato. Para solicitar acesso ou exclusão dos seus dados, escreva para dayan@dayancandamil.com.",
     "required": "Política completa pendente de revisão jurídica: dados coletados, base legal, região de armazenamento, retenção, direitos dos titulares, contato para solicitações e inventário de cookies."
   },
   "NotFound": {

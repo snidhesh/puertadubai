@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {EOI_BUDGET_BANDS, EOI_PROJECT_IDS} from './eoi';
 
 /**
  * Zod schemas for every lead form. `consent` is required: false is a
@@ -75,14 +76,28 @@ export const investmentReadinessSchema = baseFields.extend({
   servicesNeeded: z.array(z.string()).max(8).default([])
 });
 
+/** The hero's expression of interest: one chosen project, then the details. */
+export const expressionOfInterestSchema = baseFields.extend({
+  source: z.literal('expression-of-interest'),
+  project: z.enum(EOI_PROJECT_IDS),
+  name: z.string().trim().min(1).max(120),
+  email: z.string().trim().email().max(254),
+  phone: requiredPhone,
+  uaeResident: z.enum(['yes', 'no']),
+  nationality: z.string().trim().min(1).max(120),
+  budgetBand: z.enum(EOI_BUDGET_BANDS)
+});
+
 export const leadInputSchema = z.discriminatedUnion('source', [
   privateCircleSchema,
   goldenVisaInquirySchema,
   contactSchema,
-  investmentReadinessSchema
+  investmentReadinessSchema,
+  expressionOfInterestSchema
 ]);
 
 export type LeadInput = z.infer<typeof leadInputSchema>;
 export type PrivateCircleInput = z.infer<typeof privateCircleSchema>;
 export type ContactInput = z.infer<typeof contactSchema>;
 export type InvestmentReadinessInput = z.infer<typeof investmentReadinessSchema>;
+export type ExpressionOfInterestInput = z.infer<typeof expressionOfInterestSchema>;

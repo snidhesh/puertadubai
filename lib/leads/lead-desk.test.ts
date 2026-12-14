@@ -83,6 +83,40 @@ describe('buildLeadDeskEnquiry', () => {
     ]);
     expect(built.details.length).toBeLessThanOrEqual(12);
   });
+
+  it('files an expression of interest with readable project and budget labels', () => {
+    const built = buildLeadDeskEnquiry({
+      id: 'abc-123456',
+      category: 'exploratory',
+      input: {
+        ...base,
+        locale: 'pt',
+        source: 'expression-of-interest',
+        project: 'eagle-hills',
+        name: 'Jordan Blake',
+        email: 'jordan@example.com',
+        phone: '+971 50 555 0173',
+        uaeResident: 'no',
+        nationality: 'Brazilian',
+        budgetBand: '5m-10m'
+      }
+    });
+    expect(built).toEqual({
+      externalId: 'abc-123456',
+      name: 'Jordan Blake',
+      email: 'jordan@example.com',
+      phone: '+971 50 555 0173',
+      message: undefined,
+      form: 'Expression of interest',
+      details: [
+        {label: 'Project', value: 'Eagle Hills'},
+        {label: 'UAE resident', value: 'No'},
+        {label: 'Nationality', value: 'Brazilian'},
+        {label: 'Budget', value: 'AED 5M – 10M'},
+        {label: 'Language', value: 'pt'}
+      ]
+    });
+  });
 });
 
 describe('leadDeskEndpoint', () => {

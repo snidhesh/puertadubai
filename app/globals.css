@@ -67,6 +67,11 @@ html.dc-splash-skip [data-splash] {
   display: none; /* already seen this session: never paints, even before hydration */
 }
 
+/* A modal pop-up (e.g. the hero's expression of interest) holds the page still. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 16px;
